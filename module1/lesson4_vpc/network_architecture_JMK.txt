@@ -1,0 +1,76 @@
+SEIR Foundations - Module 1, Lesson 4
+Network Architecture Design
+
+Region: us-east-1 (N. Virginia)
+VPC Name: seir-jmk-vpc
+VPC CIDR: 10.103.0.0/16
+Instance Tenancy: Default
+DNS Hostnames: Enabled
+
+PERSONALIZED CIDR CALCULATION
+Birth year suffix: 03
+100 + 03 = 103
+Network: 10.103.0.0/16
+
+AVAILABILITY ZONES
+AZ A: us-east-1a
+AZ B: us-east-1b
+AZ C: us-east-1c
+
+PUBLIC TIER
+balerica-public-a    us-east-1a    10.103.1.0/24
+balerica-public-b    us-east-1b    10.103.2.0/24
+balerica-public-c    us-east-1c    10.103.3.0/24
+
+PRIVATE TIER 1
+balerica-private1-a  us-east-1a    10.103.11.0/24
+balerica-private1-b  us-east-1b    10.103.12.0/24
+balerica-private1-c  us-east-1c    10.103.13.0/24
+
+PRIVATE TIER 2
+balerica-private2-a  us-east-1a    10.103.21.0/24
+balerica-private2-b  us-east-1b    10.103.22.0/24
+balerica-private2-c  us-east-1c    10.103.23.0/24
+
+NETWORK CALCULATIONS
+VPC prefix: /16
+VPC subnet mask: 255.255.0.0
+Total VPC IPv4 addresses: 65,536
+
+Subnet prefix: /24
+Subnet mask: 255.255.255.0
+Total IPv4 addresses per subnet: 256
+AWS reserved addresses per subnet: 5
+AWS usable addresses per subnet: 251
+
+ROUTING PLAN
+Public route table:
+  10.103.0.0/16 -> local
+  0.0.0.0/0 -> Internet Gateway
+
+Private Tier 1 route table:
+  10.103.0.0/16 -> local
+
+Private Tier 2 route table:
+  10.103.0.0/16 -> local
+
+WHY I DESIGNED IT THIS WAY
+
+I selected 10.103.0.0/16 as my VPC network to follow the
+personalized addressing requirements of this assignment.
+The /16 network provides 65,536 total IPv4 addresses,
+giving me enough address space to create multiple subnets.
+I divided the VPC into nine /24 subnets across three
+Availability Zones to separate different workloads.
+Each /24 contains 256 total IPv4 addresses, but AWS
+reserves five addresses, leaving 251 usable addresses.
+I assigned the public tier to third octets 1, 2, and 3,
+Private Tier 1 to 11, 12, and 13, and Private Tier 2
+to 21, 22, and 23.
+This numbering allows me to identify the network tier
+and Availability Zone from a subnet's address.
+Public subnets will use an Internet Gateway route,
+while private subnets will initially have only local
+routing within the VPC.
+This design provides clear network organization and
+supports future application and database workloads.
