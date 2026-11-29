@@ -1,1 +1,11 @@
 desktop.ini
+# AWS credentials and private keys
+.env
+.env.*
+*.pem
+*.key
+.aws/
+
+# Lab-generated network state
+balerica-network.env
+balerica-network.env.*
