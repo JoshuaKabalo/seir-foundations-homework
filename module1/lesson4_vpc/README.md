@@ -209,7 +209,7 @@ A more detailed explanation is documented in [lesson4_notes.md](lesson4_notes.md
 | Requirement | Status |
 |---|---|
 | Bahga — Section 2.6 | Completed |
-| Theo — RFC 1918 and Private IPv4 | completed |
+| Theo — RFC 1918 and Private IPv4 | Completed |
 | Stéphane Maarek SAA — Section 27 | Completed |
 | PowerCert — Subnet Mask Explained | Completed |
 | Professor Messer Network+ — Sections 1.6 and 1.7 | Completed |
