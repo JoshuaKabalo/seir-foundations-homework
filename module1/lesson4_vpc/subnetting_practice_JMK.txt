@@ -1,0 +1,850 @@
+
+============================================================
+                    SEIR FOUNDATIONS
+             MODULE 1 | LESSON 4 | NETWORKING
+============================================================
+
+                   SUBNETTING PRACTICE
+                      Joshua Kabalo
+
+------------------------------------------------------------
+ASSIGNMENT OVERVIEW
+------------------------------------------------------------
+
+Total Questions: 20
+Difficulty Levels: Fundamentals, Easy, Medium, Hard
+
+OBJECTIVE
+
+Demonstrate an understanding of binary conversions,
+IPv4 addressing, subnet masks, CIDR notation, AWS
+subnet allocation, and network routing.
+
+For each question:
+
+- Record the final answer under "Answer".
+- Show mathematical calculations under "Work".
+- Explain the reasoning behind your conclusions.
+- Preserve your original attempt if corrections are needed.
+- Use "Fixed:" to explain any corrections.
+
+
+============================================================
+SECTION 1 — NETWORKING FUNDAMENTALS
+QUESTIONS 1–7
+============================================================
+
+Q1:
+Convert 21 and 23 to binary.
+
+Answer:
+21 = 00010100
+23 = 00010111
+
+Work:
+
+Decimal 21:
+21 = 00010100
+
+Weights: 128  64  32  16  8  4  2  1
+Bits:     0    0   0   1  0  1  0  0
+
+Calculations:
+21 - 16 = 5
+
+5 - 4 = 1
+
+1 - 1 = 0
+
+Verification:
+16 + 4 + 1 = 21
+
+Decimal 23:
+23 = 00010111
+
+Weights: 128 64 32 16 8 4 2 1
+Bits:     0   0  0  1 0 1 1 1
+
+Calculations:
+23 - 16 = 7
+
+7 - 4 = 3
+
+3 - 2 = 1
+
+1 -1 = 0
+
+Verification:
+16 + 4 + 2 + 1 = 23
+
+
+------------------------------------------------------------
+
+Q2:
+Identify the network tier and Availability Zone (AZ)
+for the following IP address:
+
+10.20.12.50
+
+
+Q2:
+Identify the tier and AZ for 10.20.12.50.
+
+Answer:
+The network tier is Private Tier 1 and the Availability Zone is B.
+
+Work: 
+
+The IP address alone doesn't tell us which tier or Availability Zone it belongs to, it is based on how the network was designed and organized. The identifier the organization used is the third octet, which is divided into three IP subnet categories:
+
+- Public: 10.20.1.0, 10.20.2.0, 10.20.3.0
+- Private Tier 1: 10.20.11.0, 10.20.12.0, 10.20.13.0
+- Private Tier 2: 10.20.21.0, 10.20.22.0, 10.20.23.0
+
+The last number of the third octet identifies the Availability Zone: 1 for A, 2 for B, and 3 for C.
+
+Since 10.20.12.50 has 12 as its third octet, it belongs to Private Tier 1 in Availability Zone B.
+Looking at this convention, the third octet
+helps us identify both the network tier and
+the Availability Zone.
+
+In the address 10.20.12.50, the third octet
+is 12, which matches the subnet
+10.20.12.0/24.
+
+According to the organization's addressing
+convention, this subnet is assigned to
+Private Tier 1 in Availability Zone B.
+
+The fourth octet, 50, identifies an address
+within that subnet.
+
+Therefore, the classification comes from
+the organization's network design rather
+than an inherent property of the IP address
+or a requirement established by RFC 1918.
+
+------------------------------------------------------------
+
+Q3:
+For a /26 subnet, determine:
+
+a) Subnet mask
+b) Total number of IPv4 addresses
+c) Number of AWS assignable IPv4 addresses
+
+Answer: 
+
+A) subnet mask = 255.255.255.192
+B) Total number of IPv4 addresses = 64
+C) number of AWS assignable IPv4 addresses = 59
+
+Work:
+
+IPv4 has 32 bits which consists of 4 octets containing 8 bits 
+
+4 x 8 = 32 bits
+
+/26 means 26 bits are used for the network leaving the remaining bits to host addresses.
+
+32 - 26 = 6
+
+A) Subnet mask calculation
+
+Network bit = 1
+Host bit = 0
+
+Octet 1   Octet 2   Octet 3   Octet 4
+11111111  11111111  11111111  11000000
+
+The first 3 octets each contain 8 ones giving us 24 network bits
+
+26 - 24 = 3 
+
+Therefore, the fourth octet begins with 2 ones and end with 6 zeros 
+
+Next you convert the fourth octet to decimal
+
+Weights: 128 64 32 16 8 4 2 1
+Bits:     1   1  0  0 0 0 0 0
+
+128 + 64 = 192
+
+for the other 3 octets the 8 one bits = 255 
+
+Therefore, the subnet mask = 255.255.255.192
+
+B) Total addresses
+
+We calculated previously that /26 leaves 6 host bits.
+
+Each bit has two different values 0 or 1
+
+Since there are 6 host bits, we multiply 2 by itself 6 times to calculate the total
+number of possible address combinations. 2^6
+
+therefore, 2^6 = 64 total IPv4 addresses.
+
+C) Number of AWS assignable IPv4 addresses.
+
+AWS reserves five addresses for networking purposes,
+
+Therefore, 64 - 5 = 59
+
+
+
+
+
+------------------------------------------------------------
+
+Q4:
+Determine whether the following networks overlap:
+
+10.20.13.0/24
+10.20.0.0/20
+
+Explain your reasoning.
+
+Answer:
+
+Yes the two networks overlap
+Work:
+
+
+------------------------------------------------------------
+
+Q5:
+Determine whether each IP address belongs to the
+RFC 1918 private IPv4 address space:
+
+a) 172.31.255.254
+b) 172.32.0.1
+
+Explain your reasoning.
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q6:
+Explain why an EC2 instance located in a public subnet
+can communicate with a private Amazon Aurora instance
+without using a NAT Gateway.
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q7:
+Divide the following network into four /26 networks:
+
+10.20.50.0/24
+
+List all four subnet CIDR blocks.
+
+Answer:
+
+Work:
+
+
+
+============================================================
+SECTION 2 — EASY
+QUESTIONS 8–12
+============================================================
+
+Q8:
+Convert the decimal number 192 into binary.
+
+Answer:
+192 = 11000000
+Work:
+Weights: 128 64 32 16 8 4 2 1
+Bits:      1  1  0  0 0 0 0 0
+
+Calculations:
+
+192 - 128 = 64
+
+64 - 64 = 0
+
+Verification:
+
+128 + 64 = 192
+
+------------------------------------------------------------
+
+Q9:
+Convert the binary number 00101101 into decimal.
+
+Answer:
+
+00101101 = 45
+
+Work:
+
+Weights: 128 64 32 16 8 4 2 1
+Bits:      0  0  1  0 1 1 0 1
+
+Positions containing 1 are = 32, 8, 4, and 1
+
+Calculation: 
+
+32 + 8 + 4 + 1 = 45
+
+------------------------------------------------------------
+
+Q10:
+For a /28 subnet, calculate:
+
+a) Total IPv4 addresses
+b) AWS assignable IPv4 addresses
+
+Answer:
+
+A) 16 total addresses
+B) 11 AWS assignable addresses
+
+
+Work:
+
+Network bit = 1
+Host bit = 0
+
+Octet 1   Octet 2   Octet 3   Octet 4
+11111111  11111111  11111111  11110000 
+
+32 - 28 = 4 host bits
+
+Each host bit has two possible values
+
+total address = 2^4
+
+therefore, 16 total addresses
+
+
+AWS reserves 5 addresses per subnet
+
+16 - 5 = 11
+
+
+------------------------------------------------------------
+
+Q11:
+Consider the private IPv4 network:
+
+10.0.0.0/8
+
+Determine:
+
+a) First address in the range
+b) Last address in the range
+c) Whether 10.255.255.254 is private
+d) Whether 11.0.0.1 is private
+
+Explain your reasoning.
+
+Answer:
+A) 32 - 8 = 24 bits
+B) 10.0.0.0/8 = 10.255.255.255
+C) Yes it is private
+D) not its not private because the first octet is 11 instead of 10
+
+Work:
+ 10.0.0.0/8 according to RFC 1918 defines this address as a private address space. The /8 means the first 8 bits are fixed so you run your equation like this: 32 - 8 = 24 host bits
+
+Those 24 host bits occupy the last 3 octets
+
+Each of the remaining octets have a maximum value of 255 because: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255
+
+The smallest address has all remaining
+bits set to 0:
+
+10.0.0.0
+
+The largest address has all remaining
+bits set to 1:
+
+10.255.255.255
+
+10.255.255.254 is private because it
+falls within this range.
+
+11.0.0.1 is not part of the RFC 1918
+private range because its first octet
+does not match the fixed first octet
+of the 10.0.0.0/8 network and RFC 1918 specifically defines 10.0.0.0/8 as a private network IP.
+
+
+
+
+------------------------------------------------------------
+
+Q12:
+Determine the subnet mask for /20.
+
+Requirements:
+
+a) Write the mask in binary.
+b) Convert the mask to dotted-decimal notation.
+
+Answer:
+a) 11111111.11111111.11110000.00000000
+b) 255.255.240.0
+
+Work:
+
+IPv4 address = 32 total bits
+
+/20 means 20 bits are reserved for the network.
+
+32 - 20 = 12 host bits
+
+each octet contains 8 bits
+
+the first two octets contain 16 bits since 8 + 8 = 16
+
+the third octet contains 4 additional networking bits
+
+20 - 16 = 4
+
+therefore, subnet mask in binary = 11111111.11111111.11110000.00000000
+
+Weights: 128 64 32 16 8 4 2 1
+Bits:      1  1  1  1 0 0 0 0
+
+128 + 64 + 32 + 16 = 240
+
+therefore, the subnet mask = 255.255.240.0
+
+============================================================
+SECTION 3 — MEDIUM
+QUESTIONS 13–17
+============================================================
+
+Q13:
+An EC2 instance has the following IPv4 address:
+
+10.20.37.200/22
+
+Determine:
+
+a) Network address
+b) Last address in the subnet
+c) AWS assignable IPv4 address range
+d) Total number of AWS assignable addresses
+
+HINT
+
+A /22 subnet mask is:
+
+255.255.252.0
+
+The block size in the third octet is:
+
+256 - 252 = 4
+
+Subnet boundaries occur at multiples of 4:
+
+0, 4, 8, 12, 16, ...
+
+Find the largest multiple of 4 that does not
+exceed 37. This identifies the starting third
+octet of the subnet.
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q14:
+A VPC uses the following CIDR block:
+
+10.84.0.0/16
+
+Evaluate these potential subnets:
+
+a) 10.84.4.0/22
+b) 10.84.6.0/23
+c) 10.84.5.0/23
+d) 10.85.0.0/24
+
+Determine:
+
+1. Which are valid subnets within the VPC?
+2. Why are any remaining options invalid?
+3. Do any of the valid subnets overlap?
+
+HINT
+
+Check two properties for each subnet:
+
+1. Is the CIDR block contained within the VPC?
+2. Does the subnet start at a valid boundary?
+
+A /22 requires a third-octet boundary
+that is a multiple of 4.
+
+A /23 requires a third-octet boundary
+that is a multiple of 2.
+
+To test for overlap, determine the starting
+and ending IP addresses of each valid subnet.
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q15:
+A team requires an AWS subnet capable of supporting
+at least 500 assignable IPv4 addresses.
+
+Determine:
+
+a) The smallest subnet that meets this requirement
+b) Its CIDR prefix
+c) Why the next smaller subnet is insufficient
+
+HINT
+
+AWS reserves five IPv4 addresses per subnet.
+
+Required total address capacity:
+
+500 + 5
+
+Subnet address capacities follow powers of two:
+
+256, 512, 1024, ...
+
+Find the smallest sufficient capacity.
+
+CIDR prefix:
+
+32 - number of host bits
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q16:
+Divide the network below into eight equal subnets:
+
+10.84.10.0/24
+
+Determine:
+
+a) New CIDR prefix
+b) Address capacity per subnet
+c) All eight subnet CIDR blocks
+
+HINT
+
+Eight subnets require three additional
+network bits because:
+
+8 = 2^3
+
+New prefix:
+
+Original prefix + 3
+
+Subnet block size:
+
+256 / 8
+
+Start at the first subnet boundary and
+increase by the block size for each subnet.
+
+Answer:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q17:
+Given the subnet mask:
+
+255.255.255.224
+
+Determine:
+
+a) CIDR prefix length
+b) Total IPv4 addresses
+c) AWS assignable IPv4 addresses
+
+HINT
+
+Convert 224 into binary.
+
+Count the number of 1 bits.
+
+The first three octets already contain
+24 network bits.
+
+Answer:
+
+Work:
+
+
+
+============================================================
+SECTION 4 — HARD
+QUESTIONS 18–20
+============================================================
+
+Q18:
+NETWORK DESIGN UNDER CAPACITY CONSTRAINTS
+
+You are designing a network with the following VPC:
+
+10.50.0.0/16
+
+NETWORK REQUIREMENTS
+
+Public Subnets:
+- Three public subnets
+- At least 200 AWS assignable addresses per subnet
+
+Private Subnets:
+- Six private subnets
+- At least 1,000 AWS assignable addresses per subnet
+
+Availability:
+- Distribute subnets across three Availability Zones
+
+Addressing:
+- All nine subnets must fit within the VPC CIDR.
+- No subnet CIDR blocks may overlap.
+- Every subnet must begin at a valid CIDR boundary.
+
+TASK
+
+Design all nine subnet CIDR blocks.
+
+Explain:
+
+a) How you determined the required subnet sizes
+b) How you selected the CIDR prefixes
+c) How you determined valid network boundaries
+d) How you avoided overlapping address ranges
+
+HINT
+
+Determine subnet capacities before assigning
+addresses.
+
+Account for AWS's five reserved addresses.
+
+A /22 subnet must begin at a third-octet
+boundary that is a multiple of 4.
+
+Separate public and private subnet address
+allocations to simplify overlap prevention.
+
+Answer:
+
+Public Subnets
+
+Public AZ A:
+Public AZ B:
+Public AZ C:
+
+Private Tier 1
+
+Private AZ A:
+Private AZ B:
+Private AZ C:
+
+Private Tier 2
+
+Private AZ A:
+Private AZ B:
+Private AZ C:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q19:
+ROUTING AND LONGEST-PREFIX MATCHING
+
+A subnet uses the following route table:
+
+Destination      Target
+10.20.0.0/16     local
+10.30.0.0/16     pcx-0abc
+0.0.0.0/0        igw-0abc
+
+Where:
+
+local    = VPC local routing
+pcx-0abc = VPC peering connection
+igw-0abc = Internet Gateway
+
+Determine which route is selected for
+each destination IP address:
+
+a) 10.20.22.81
+b) 10.30.4.4
+c) 8.8.8.8
+d) 10.99.0.5
+
+ADDITIONAL QUESTIONS
+
+1. Why does 10.20.22.81 not use the
+   Internet Gateway even though the
+   default route matches every address?
+
+2. What actually happens to the packet
+   destined for 10.99.0.5?
+
+HINT
+
+Routing follows longest-prefix matching.
+
+The most specific matching CIDR route
+takes priority over less specific routes.
+
+For example, /16 is more specific than /0.
+
+Consider how RFC 1918 private IPv4
+addresses are treated on the public internet.
+
+Answer:
+
+a)
+b)
+c)
+d)
+
+Explanation 1:
+
+Explanation 2:
+
+Work:
+
+
+------------------------------------------------------------
+
+Q20:
+PREVENTING OVERLAPPING NETWORKS
+
+An organization's on-premises network uses:
+
+10.0.0.0/12
+
+A new AWS VPC will connect to this network
+through a VPN.
+
+Evaluate the following VPC CIDR blocks:
+
+a) 10.20.0.0/16
+b) 10.8.0.0/16
+c) 10.15.0.0/16
+d) 10.16.0.0/12
+
+Determine which VPC CIDR blocks can be used
+without overlapping the existing network.
+
+REQUIREMENT
+
+Prove each conclusion using binary
+representation of the second octet.
+
+HINT
+
+A /12 network prefix contains:
+
+- All eight bits of the first octet
+- The first four bits of the second octet
+
+For the existing network 10.0.0.0/12,
+the first four bits of its second octet are:
+
+0000
+
+Convert the second octet of each proposed
+VPC address into eight-bit binary.
+
+Compare the leading four bits to determine
+whether the network prefixes overlap.
+
+Answer:
+
+a)
+b)
+c)
+d)
+
+Work:
+
+
+
+============================================================
+SECTION 5 — FINAL RESULTS
+============================================================
+
+FIRST-ATTEMPT SCORE
+
+Correct Answers: ______ / 20
+
+
+MOST CHALLENGING QUESTION
+
+Question Number:
+
+Explanation:
+
+
+KEY CONCEPTS LEARNED
+
+1.
+
+2.
+
+3.
+
+
+REFLECTION
+
+Explain how binary addressing, CIDR prefixes,
+subnet allocation, and routing relate to
+AWS VPC network design.
+
+
+
+
+============================================================
+SECTION 6 — CORRECTIONS
+============================================================
+
+If an initial answer is incorrect, retain the
+original response and add the following
+directly below the corresponding question:
+
+Fixed:
+Corrected Answer:
+Explanation of Mistake:
+
+
+============================================================
+                      END OF WORKSHEET
+============================================================
+
