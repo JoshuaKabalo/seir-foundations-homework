@@ -201,7 +201,7 @@ A more detailed explanation is documented in [lesson4_notes.md](lesson4_notes.md
 | Lab notes | [lesson4_notes.md](lesson4_notes.md) | Complete |
 | Final VPC deletion | AWS VPC Console | Complete |
 | Subnetting practice | [subnetting_practice_JMK.txt](subnetting_practice_JMK.txt) | Pending |
-| Maarek Section 27 quiz | [Maarek_Section27_quiz.jpg](screenshots/Maarek_Section27_quiz.jpg) | Pending |
+| Maarek Section 27 quiz | [Maarek_Section27_quiz.jpg](screenshots/Maarek_Section27_quiz.jpg) | Complete |
 | Cisco Binary Game | [binary_game_high_score.jpg](screenshots/binary_game_high_score.jpg) | Complete |
 
 ### Reading and Study Requirements
